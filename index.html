@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Recommendation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel" aria-labelledby="app-title">
+      <div class="hero-art" aria-hidden="true">
+        <div class="poster-stack">
+          <span class="poster-card card-one"></span>
+          <span class="poster-card card-two"></span>
+          <span class="poster-card card-three"></span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Task - 03</p>
+        <h1 id="app-title">Movie Recommendation System</h1>
+        <p class="intro">
+          Search Bollywood or Hollywood titles, explore the catalog, and get related movies with thumbnails, similarity scores, shared genres, and a clean interactive experience.
+        </p>
+      </div>
+
+      <form class="search-panel" id="recommendationForm">
+        <label for="movieInput">Find recommendations</label>
+        <div class="input-row">
+          <input
+            id="movieInput"
+            name="movie"
+            type="text"
+            list="movieOptions"
+            placeholder="Search Inception, Avatar, Dune..."
+            autocomplete="off"
+          >
+          <button type="submit">Recommend</button>
+        </div>
+        <datalist id="movieOptions"></datalist>
+        <p class="hint" id="movieHint">Use sample mode, or add a TMDb key to search current Bollywood and Hollywood movie data.</p>
+      </form>
+    </section>
+
+    <section class="source-panel" aria-label="Movie data source settings">
+      <div>
+        <p class="panel-kicker">Movie source</p>
+        <h2>Sample dataset plus optional live Bollywood and Hollywood catalog</h2>
+      </div>
+      <div class="api-controls">
+        <input id="apiKeyInput" type="password" placeholder="TMDb Read Access Token or API key">
+        <button id="saveApiKeyButton" type="button">Use Live Data</button>
+        <button id="clearApiKeyButton" class="ghost-button" type="button">Sample Only</button>
+      </div>
+      <p class="status-text" id="sourceStatus">Sample mode is active. Live mode needs your own TMDb key or read token.</p>
+    </section>
+
+    <section class="workspace" aria-label="Movie recommender workspace">
+      <aside class="movie-browser">
+        <div class="section-heading">
+          <div>
+            <p class="panel-kicker">Browse</p>
+            <h2>Movie Catalog</h2>
+          </div>
+          <span id="movieCount">0 movies</span>
+        </div>
+
+        <div class="catalog-tabs" role="group" aria-label="Choose catalog type">
+          <button class="catalog-tab is-active" type="button" data-catalog="sample">Sample</button>
+          <button class="catalog-tab" type="button" data-catalog="bollywood">Bollywood</button>
+          <button class="catalog-tab" type="button" data-catalog="hollywood">Hollywood</button>
+          <button class="catalog-tab" type="button" data-catalog="popular">Popular</button>
+          <button class="catalog-tab" type="button" data-catalog="latest">Latest</button>
+          <button class="catalog-tab" type="button" data-catalog="oldest">Oldest</button>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter movies by genre">
+          <button class="genre-chip is-active" type="button" data-genre="All">All</button>
+        </div>
+        <div class="movie-list" id="movieList" aria-label="Available movies"></div>
+      </aside>
+
+      <section class="results-panel" aria-live="polite">
+        <div class="selected-movie" id="selectedMovie"></div>
+        <div class="section-heading">
+          <div>
+            <p class="panel-kicker">Because you selected</p>
+            <h2>Recommended Movies</h2>
+          </div>
+          <span id="resultCount">Top matches</span>
+        </div>
+        <div class="recommendations" id="recommendations"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
